@@ -1,0 +1,86 @@
+---
+import Closing from "../components/Closing.astro";
+import PageHead from "../components/PageHead.astro";
+import { site } from "../data/site";
+import Layout from "../layouts/Layout.astro";
+
+const timeline = [
+  { when: "Now", what: "Backend engineer, as GitByte", text: "PHP, MySQL and MariaDB, mostly on existing systems." },
+  { when: "2023", what: "OneBrain", text: "Project-based internship, April to August. Front end in React, Redux and Next.js for an AI workspace." },
+  { when: "2021 to 2022", what: "Interactive resort map", text: "Three.js and Blender. An architectural model turned into a map for the browser." },
+  { when: "2021", what: "Colnect", text: "Back-end internship in Symfony on a large collectors' site. Later, for the same site, SQL queries and a script to analyze server logs." },
+  { when: "2019 to 2020", what: "Instant Pickup Delivery, London", text: "WordPress and PHP for a removals company: a five-step quote form, Stripe payments, Mapbox and Google Maps." },
+  { when: "2017", what: "First web work", text: "A few months of content and testing in a web studio, on a Yii2 system. Freelance web development after that." },
+  { when: "2012 to 2016", what: "Attis design studio", text: "Jewelry CAD, 3D printing, wax milling and rendering. Unity and 3D scenes alongside.", href: "/workshop/" },
+];
+
+const background = [
+  { name: "Education", items: ["Information Technology, Metropolitan University, Belgrade. In progress since 2024, remote.", "Philosophy and anthropology, Ural State University, 2008 to 2010.", "freeCodeCamp certificates in web development (2018, 2020) and data analysis with Python (2024)."] },
+  { name: "Languages", items: ["Russian, native", "English, professional", "Serbian and Montenegrin, basic"] },
+];
+---
+
+<Layout
+  title="About Kirill Shevchenko, PHP backend engineer"
+  description="From jewelry CAD and CNC to PHP backend work. Kirill Shevchenko works as GitByte from Podgorica, Montenegro, for clients and teams anywhere."
+>
+  <PageHead title="From wax models to web applications">
+    <p>I'm {site.name}, a PHP backend engineer in {site.location}. {site.practice} is the name I work under. There is no team behind it.</p>
+  </PageHead>
+
+  <section class="section page cols side">
+    <h2>How I got here</h2>
+    <div class="stack text">
+      <p>I wrote my first programs at school in the early 2000s, in BASIC and Pascal. Then I studied philosophy, and from 2012 to 2016 I worked in a jewelry design studio, with CAD models and a CNC mill.</p>
+      <p>Web work started with small sites and grew toward the back end. Today I mostly work on existing systems, and the main question is how to change them without breaking them.</p>
+      <p>I use AI coding tools for some tasks. I set the limits of the task, and I check the result before I rely on it.</p>
+    </div>
+  </section>
+
+  <section class="section page">
+    <h2>Working life</h2>
+    <ol class="rows">
+      {timeline.map(({ when, what, text, href }) => (
+        <li><h3>{what}<span class="when small">{when}</span></h3><p>{text}{href && <> <a class="link" href={href}>See the work</a></>}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section page cols">
+    {background.map(({ name, items }) => (
+      <div><h2>{name}</h2><ul class="items">{items.map((item) => <li>{item}</li>)}</ul></div>
+    ))}
+  </section>
+
+  <section class="section page cols side">
+    <h2>Working with me</h2>
+    <div class="stack text">
+      <p>As a contractor or as part of your team, remotely, in Central European Time.</p>
+      <p>I ask only for the access the task needs, and I do not publish anything about your system without your permission.</p>
+      <p>My code is on <a class="link" href={site.github} rel="me noopener">GitHub</a> and my working history on <a class="link" href={site.linkedin} rel="me noopener">LinkedIn</a>. I send a CV on request.</p>
+    </div>
+  </section>
+
+  <Closing title="A project, or a role in your team?">Both are welcome. A few sentences are enough to start.</Closing>
+</Layout>
+
+<style>
+  .rows {
+    margin-top: 2.25rem;
+  }
+
+  .when {
+    display: block;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .items {
+    margin-top: 1.25rem;
+  }
+
+  .items li {
+    border-top: 1px solid var(--rule);
+    padding-block: 0.8rem;
+  }
+</style>

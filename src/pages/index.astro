@@ -1,59 +1,197 @@
 ---
+import { Image } from "astro:assets";
+import adapter from "../assets/figures/model-adapter.jpg";
+import drawers from "../assets/figures/model-drawers.jpg";
+import wall from "../assets/figures/model-wall.jpg";
+import ring from "../assets/figures/wax-ring.jpg";
+import Closing from "../components/Closing.astro";
+import Framebuffer from "../components/Framebuffer.astro";
+import IndexResult from "../components/IndexResult.astro";
+import PageHead from "../components/PageHead.astro";
+import WorkRow from "../components/WorkRow.astro";
+import { getWork } from "../data/content";
+import { site, skills } from "../data/site";
 import Layout from "../layouts/Layout.astro";
-import "../styles/global.css";
-import Navbar from "../components/Navbar.astro";
-import Hero from "../components/Hero.astro";
-import TechStack from "../components/TechStack.astro";
-import CaseStudies from "../components/CaseStudies.astro";
-import Services from "../components/Services.astro";
-import WhyUs from "../components/WhyUs.astro";
-import WhyGitByte from "../components/WhyGitByte.astro";
-import CTA from "../components/CTA.astro";
-import Footer from "../components/Footer.astro";
+
+const work = await getWork();
+const shown = ["mariadb-query-lab", "chip8-emulator"];
+const rest = work.filter(({ id }) => !shown.includes(id));
+const [lab, chip8] = shown.map((id) => work.find((item) => item.id === id)!);
+
+const jobs = [
+  { href: "/integrations/", picture: adapter, title: "Connect two systems", text: "Outside APIs and older services, including what happens when one of them repeats itself or stops answering." },
+  { href: "/databases/", picture: drawers, title: "Fix a slow or outdated database", text: "Find out why a query is slow, measure the change, and restructure tables that are in use." },
+];
 ---
 
 <Layout
-  title="GitByte — Backend Engineering Practice | PHP, Symfony, Laravel"
-  description="Founder-led backend engineering practice specializing in PHP, Symfony, and Laravel. Authentication hardening, database optimization, legacy modernization, and production support."
+  title="Kirill Shevchenko, PHP Backend Engineer | GitByte"
+  description="PHP backend engineer in Montenegro. I take over existing PHP and MySQL applications, replace the risky parts step by step and connect outside services."
 >
-  <Navbar />
+  <PageHead title={`${site.tagline}.`} picture={wall}>
+    <p>I'm {site.name}. I take over PHP and MySQL applications that other people wrote, and replace the risky parts one at a time while the rest keeps running.</p>
+    <Fragment slot="actions">
+      <a class="button" href="/contact/">Discuss a project or role</a>
+      <a class="link" href="/work/">See the work</a>
+    </Fragment>
+  </PageHead>
 
-  <Hero />
-
-  <CaseStudies />
-
-  <Services />
-
-  <WhyUs />
-
-  <TechStack />
-
-  <WhyGitByte />
-
-  <!-- About -->
-  <section id="about" class="section-container section-padding relative py-28 sm:py-36 lg:py-44" data-reveal>
-    <div class="mx-auto max-w-6xl">
-      <div class="section-label">
-        <span class="section-label-line" aria-hidden="true" />
-        <span class="section-label-text">About</span>
-      </div>
-
-      <div class="max-w-3xl">
-        <h2 class="heading-lg text-balance text-zinc-900 dark:text-zinc-100">
-          Backend systems
-          <br />
-          <span class="gradient-text">practice.</span>
-        </h2>
-        <p class="mt-6 text-lg leading-relaxed text-zinc-600 dark:text-zinc-200">
-          GitByte is a founder-led backend engineering practice by Kirill Shevchenko. I work directly with SaaS founders, CTOs, and engineering teams on production systems. You work with the engineer who owns the architecture and implementation. Based in Podgorica, Montenegro, and working with SaaS companies remotely.
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-200">
-          My focus is PHP backend systems built with Symfony, Laravel, and MySQL, plus the infrastructure needed to deploy and maintain them. I have helped companies with authentication hardening, database performance, legacy modernization, and production support.
-        </p>
-      </div>
+  <section id="services" class="section page">
+    <a class="first" href="/legacy-php/">
+      <h2>Take over an old application</h2>
+      <p class="lead">The authors have left and every change feels dangerous. I find out what the code does today, protect it with tests, and change it in steps that can be undone.</p>
+    </a>
+    <div class="cols jobs">
+      {jobs.map(({ href, picture, title, text }) => (
+        <a href={href}>
+          <Image src={picture} alt="" widths={[480, 800, 1200]} sizes="(min-width: 54rem) 38rem, 100vw" />
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </a>
+      ))}
     </div>
   </section>
 
-  <CTA />
-  <Footer />
+  <section id="work" class="section page">
+    <h2 id="why-us">Work you can check yourself</h2>
+    <p class="text intro">Public code, with its tests and its limits. Every project says whether it was paid, personal or an assignment.</p>
+    <div class="cols proof">
+      <a href="/work/mariadb-query-lab/">
+        <div class="shot"><IndexResult compact /></div>
+        <h3>{lab.data.title}</h3>
+        <p>{lab.data.summary}</p>
+      </a>
+      <a href="/work/chip8-emulator/">
+        <div class="shot"><Framebuffer decorative /></div>
+        <h3>{chip8.data.title}</h3>
+        <p>{chip8.data.summary}</p>
+      </a>
+    </div>
+    <ul class="list">{rest.map((item) => <WorkRow item={item} />)}</ul>
+  </section>
+
+  <section id="stack" class="section page">
+    <h2>What I use, and how well I know it</h2>
+    <dl class="rows skills">
+      {skills.map(({ level, items }) => <div><dt><h3>{level}</h3></dt><dd>{items}</dd></div>)}
+    </dl>
+  </section>
+
+  <section id="about" class="section page cols side about">
+    <div class="stack">
+      <h2>I learned this on a milling machine</h2>
+      <p>Before software I designed jewelry on a computer and cut the models in wax. A wrong path ruins the piece, so you test a small part before you commit to the expensive one.</p>
+      <p>I work on databases and old PHP the same way.</p>
+      <p><a class="link" href="/about/">More about me</a></p>
+    </div>
+    <figure>
+      <Image src={ring} alt="Green wax ring with a braided pattern and small posts around both edges, on a scratched wooden bench." widths={[480, 800, 1200, 1920]} sizes="(min-width: 54rem) 44rem, 100vw" class="ring" />
+      <figcaption>A ring in carving wax, cut from my own model. Old photo, cleaned up and enlarged with AI. <a class="link" href="/workshop/">Workshop</a></figcaption>
+    </figure>
+  </section>
+
+  <Closing id="contact" title="Tell me what the system does and what is going wrong">I'll tell you whether I am the right person for it. If I am not, I'll say so.</Closing>
 </Layout>
+
+<style>
+  a {
+    text-decoration: none;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  #services a h2,
+  .proof h3 {
+    text-decoration: underline transparent 3px;
+    text-underline-offset: 0.16em;
+  }
+
+  #services a:hover h2,
+  .proof a:hover h3 {
+    text-decoration-color: var(--green);
+  }
+
+  .first {
+    display: grid;
+    gap: 1rem var(--gap);
+    border-top: 1px solid var(--rule);
+    padding-block: 2.5rem;
+  }
+
+  .first .lead {
+    max-width: var(--text);
+  }
+
+  .jobs {
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+
+  .jobs h2 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  }
+
+  .jobs p,
+  .proof p {
+    max-width: 34rem;
+    margin-top: 0.6rem;
+  }
+
+  .intro {
+    margin-top: 1rem;
+  }
+
+  .proof {
+    margin-top: 2.5rem;
+  }
+
+  .shot {
+    display: grid;
+    min-height: 0;
+    aspect-ratio: 68 / 36;
+  }
+
+  @media (max-width: 26rem) {
+    .shot {
+      aspect-ratio: auto;
+    }
+  }
+
+  .proof h3 {
+    margin-top: 1.1rem;
+  }
+
+  .list {
+    margin-top: 3.5rem;
+  }
+
+  .skills {
+    margin-top: 2.25rem;
+  }
+
+  .about {
+    align-items: center;
+  }
+
+  .ring {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 40rem) {
+    .jobs,
+    .proof {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 54rem) {
+    .first {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+</style>

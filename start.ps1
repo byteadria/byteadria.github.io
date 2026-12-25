@@ -100,10 +100,10 @@ Write-Host "  Command: npm run dev (Astro)"
 Write-Host ""
 
 if ($null -eq (Get-Command node -ErrorAction SilentlyContinue)) {
-    Get-DevError "Node.js is not installed or not on PATH. Install Node.js 20+ (CI uses Node 22) and try again."
+    Get-DevError "Node.js is not installed or not on PATH. Install Node.js 22.23.4 or newer and try again."
 }
 if ($null -eq (Get-Command npm -ErrorAction SilentlyContinue)) {
-    Get-DevError "npm is not installed or not on PATH. Install Node.js 20+ (CI uses Node 22) and try again."
+    Get-DevError "npm is not installed or not on PATH. Install Node.js 22.23.4 or newer and try again."
 }
 
 $listenerPid = Get-ListenerProcessId $Port

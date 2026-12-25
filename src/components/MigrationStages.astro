@@ -1,0 +1,98 @@
+---
+/** The five stages of a schema change while old and new code are both in use. */
+const stages = ["Add", "Copy", "Compare", "Switch", "Remove"];
+const rows: { name: string; cells: ("writes" | "follows" | "")[] }[] = [
+  { name: "Old columns", cells: ["writes", "writes", "writes", "follows", ""] },
+  { name: "New columns", cells: ["follows", "follows", "follows", "writes", "writes"] },
+];
+---
+
+<div class="chart plate" role="img" aria-label="Five stages: add, copy, compare, switch, remove. The application writes the old columns until the switch and the new columns after it. Triggers keep the other side in step. Until the last stage there is a way back.">
+  <div class="grid">
+    {stages.map((stage) => <p class="stage">{stage}</p>)}
+    {rows.map(({ name, cells }) => (
+      <>
+        <p class="name">{name}</p>
+        {cells.map((cell) => <span class:list={["bar", cell]} />)}
+      </>
+    ))}
+    <p class="back">There is a way back</p>
+    <p class="none">No way back</p>
+  </div>
+  <p class="small key"><span><i class="bar writes" /> The application writes here</span><span><i class="bar follows" /> Triggers keep it in step</span></p>
+</div>
+
+<style>
+  .chart {
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 3px;
+  }
+
+  .stage {
+    font-size: clamp(0.8125rem, 2.7vw, 1.125rem);
+    font-weight: 640;
+  }
+
+  .name {
+    grid-column: 1 / -1;
+    margin: 1.1rem 0 0.35rem;
+    color: var(--muted);
+    font-size: 0.9688rem;
+  }
+
+  .bar {
+    height: 2.5rem;
+  }
+
+  .writes {
+    background: var(--green);
+  }
+
+  .follows {
+    background: repeating-linear-gradient(135deg, var(--green) 0 2px, var(--wax) 2px 8px);
+  }
+
+  .bar:not(.writes, .follows) {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .back,
+  .none {
+    margin-top: 1.4rem;
+    border-top: 3px solid var(--timber);
+    padding-top: 0.45rem;
+    font-size: 0.9688rem;
+    line-height: 1.3;
+  }
+
+  .back {
+    grid-column: span 4;
+  }
+
+  .none {
+    border-color: var(--error);
+  }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .key .bar {
+    width: 1.5rem;
+    height: 1rem;
+  }
+</style>

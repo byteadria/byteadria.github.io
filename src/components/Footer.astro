@@ -1,121 +1,60 @@
 ---
-export interface Props {
-  email?: string;
-  upworkHref?: string;
-}
-
-const currentYear = new Date().getFullYear();
-const { email = "hello.gitbyte@gmail.com", upworkHref = "https://www.upwork.com/agencies/1942512521968274328/" } = Astro.props;
+import { more, nav, site } from "../data/site";
 ---
 
-<footer class="border-t border-zinc-200/80 bg-zinc-50 dark:border-zinc-800/50 dark:bg-zinc-950">
-  <div class="section-container section-padding py-16">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-      <!-- Brand -->
-      <div class="lg:col-span-4">
-        <a href="/" class="flex items-center gap-2 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600/10 text-base font-bold text-blue-600 dark:bg-blue-400/10 dark:text-blue-400">
-            G
-          </span>
-          <span>GitByte</span>
-        </a>
-          <p class="mt-3 max-w-xs text-lg leading-relaxed text-zinc-600 dark:text-zinc-200">
-            Founder-led backend engineering based in Podgorica, Montenegro. PHP systems built with Symfony and Laravel on MySQL, plus production system maintenance.
-          </p>
-      </div>
-
-      <!-- Navigation -->
-      <div class="sm:col-span-1 lg:col-span-3 lg:col-start-6">
-        <p class="mb-3 text-base font-semibold uppercase tracking-[0.15em] text-zinc-500 dark:text-zinc-200">
-          Pages
-        </p>
-        <ul class="space-y-2">
-          <li><a href="#work" class="text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100">Work</a></li>
-          <li><a href="#services" class="text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100">Services</a></li>
-          <li><a href="#stack" class="text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100">Tech Stack</a></li>
-          <li><a href="#about" class="text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100">About</a></li>
-          <li><a href="#contact" class="text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- Contact -->
-      <div class="sm:col-span-1 lg:col-span-3">
-        <p class="mb-3 text-base font-semibold uppercase tracking-[0.15em] text-zinc-500 dark:text-zinc-200">
-          Contact
-        </p>
-        <ul class="space-y-2">
-          <li>
-            <a href={`mailto:${email}`} class="text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100">
-              {email}
-            </a>
-          </li>
-          <li>
-            <a
-              href={upworkHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100"
-            >
-              Upwork history
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Social -->
-      <div class="lg:col-span-2">
-        <p class="mb-3 text-base font-semibold uppercase tracking-[0.15em] text-zinc-500 dark:text-zinc-200">
-          Social
-        </p>
-        <div class="flex items-center gap-4">
-          <a
-            href="https://github.com/Vimpil"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100"
-            aria-label="GitHub"
-          >
-            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-            </svg>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/lifetrue"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100"
-            aria-label="LinkedIn"
-          >
-            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
-          </a>
-
-        </div>
-        <a
-          href="https://www.linkedin.com/in/lifetrue"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-3 inline-block text-base text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-zinc-100"
-          aria-label="Kirill Shevchenko — LinkedIn profile"
-        >
-          Kirill Shevchenko
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom bar -->
-  <div class="border-t border-zinc-200/60 dark:border-zinc-800/30">
-    <div class="section-container section-padding flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
-      <p class="text-base text-zinc-500 dark:text-zinc-200">
-        &copy; {currentYear} GitByte DOO. All rights reserved.
-      </p>
-      <div class="flex items-center gap-6 text-base text-zinc-500 dark:text-zinc-200">
-        <span class="hidden sm:inline">Built with Astro</span>
-        <span class="hidden sm:inline" aria-hidden="true">&middot;</span>
-        <span>Backend engineering practice</span>
-      </div>
-    </div>
+<footer>
+  <div class="page grid">
+    <p class="small">{site.practice} is the name {site.name} works under. You work with one person, from the first message to the last commit.</p>
+    <ul>{nav.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}</ul>
+    <ul>
+      {more.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      <li><a href={site.github} rel="me noopener">GitHub</a></li>
+      <li><a href={site.linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a href={site.upwork} rel="noopener">Upwork</a></li>
+    </ul>
+    <p class="mail"><a href={`mailto:${site.email}`}>{site.email}</a><br /><span class="small">{site.location}</span></p>
   </div>
 </footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-block: 3rem;
+    font-size: 1.0313rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem var(--gap);
+  }
+
+  .grid > p {
+    grid-column: 1 / -1;
+    max-width: 26rem;
+  }
+
+  li a,
+  .mail a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    overflow-wrap: anywhere;
+    text-decoration: underline transparent 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  li a:hover,
+  .mail a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    }
+
+    .grid > p {
+      grid-column: auto;
+    }
+  }
+</style>

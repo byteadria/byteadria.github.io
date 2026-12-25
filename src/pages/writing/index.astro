@@ -1,0 +1,53 @@
+---
+import PageHead from "../../components/PageHead.astro";
+import { getWriting } from "../../data/content";
+import Layout from "../../layouts/Layout.astro";
+
+const articles = await getWriting();
+---
+
+<Layout
+  title="Writing on backend engineering | Kirill Shevchenko"
+  description="Articles on backend engineering and SQL performance, based on work I have done and measurements I can show."
+>
+  <PageHead title="Writing">
+    <p>Short articles based on work I have done. Each one says what it is based on, so you can decide how far to trust it.</p>
+  </PageHead>
+  <ul class="page list">
+    {articles.map(({ id, data }) => (
+      <li>
+        <h2><a href={`/writing/${id}/`}>{data.title}</a></h2>
+        <p class="text">{data.summary}</p>
+        <p class="small text">{data.basis}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  .list {
+    padding-bottom: var(--space);
+  }
+
+  li {
+    border-top: 1px solid var(--rule);
+    padding-block: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.625rem;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline 2px var(--green);
+    text-underline-offset: 0.2em;
+  }
+
+  p {
+    margin-top: 0.6rem;
+  }
+</style>

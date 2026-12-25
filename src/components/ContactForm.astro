@@ -1,0 +1,176 @@
+---
+import { site } from "../data/site";
+const topics = ["An existing PHP application", "An integration", "A database", "A role in your team", "Something else"];
+---
+
+<form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value="New message from the GitByte website" />
+  <div hidden aria-hidden="true">
+    <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+    <p class="error" id="name-error"></p>
+  </div>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+    <p class="error" id="email-error"></p>
+  </div>
+  <div class="field">
+    <label for="topic">What is it about?</label>
+    <select id="topic" name="topic">
+      {topics.map((topic) => <option>{topic}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for="message">Message</label>
+    <p class="small" id="message-hint">What the system does, what is going wrong or missing, and what it is built with.</p>
+    <textarea id="message" name="message" rows="7" required aria-describedby="message-hint message-error"></textarea>
+    <p class="error" id="message-error"></p>
+  </div>
+
+  <button id="form-submit" type="submit" class="button">Send message</button>
+  <p id="form-status" class="status" role="status"></p>
+  <p class="small">
+    The form is delivered by Web3Forms. I use your name and email only to answer you.
+  </p>
+</form>
+
+<style>
+  .field {
+    margin-bottom: 1.4rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+
+  .field .small {
+    margin-bottom: 0.45rem;
+  }
+
+  .field input,
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.85rem;
+    background: var(--plate);
+    color: inherit;
+    font-family: inherit;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--error) !important;
+    box-shadow: 0 0 0 1px var(--error);
+  }
+
+  .error,
+  #form-status[data-state="error"] {
+    color: var(--error);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .status:not(:empty) {
+    margin-top: 1rem;
+  }
+
+  form > .small {
+    margin-top: 1rem;
+  }
+
+  .error:not(:empty) {
+    margin-top: 0.35rem;
+  }
+
+  #form-status[data-state="success"] {
+    color: var(--green);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  import { site } from "../data/site";
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+  const status = document.querySelector<HTMLElement>("#form-status")!;
+  const button = document.querySelector<HTMLButtonElement>("#form-submit")!;
+  const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]")];
+
+  // Browser validation still works without JavaScript; with it, messages sit next to the field.
+  form.noValidate = true;
+
+  function problem(field: HTMLInputElement | HTMLTextAreaElement): string {
+    if (!field.value.trim()) {
+      return { name: "Enter your name.", email: "Enter your email so I can reply.", message: "Write a short message." }[field.name] ?? "Fill in this field.";
+    }
+    if (field.validity.typeMismatch) return "This email address looks incomplete. Check it, for example name@company.com.";
+    return "";
+  }
+
+  function show(field: HTMLInputElement | HTMLTextAreaElement): boolean {
+    const text = problem(field);
+    document.getElementById(`${field.id}-error`)!.textContent = text;
+    text ? field.setAttribute("aria-invalid", "true") : field.removeAttribute("aria-invalid");
+    return !text;
+  }
+
+  fields.forEach((field) => {
+    field.addEventListener("input", () => {
+      if (field.hasAttribute("aria-invalid")) show(field);
+    });
+  });
+
+  function report(state: "error" | "success", text: string) {
+    status.dataset.state = state;
+    status.textContent = text;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const invalid = fields.filter((field) => !show(field));
+    if (invalid.length) {
+      status.textContent = "";
+      invalid[0].focus();
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.textContent = "";
+    const fallback = `The message was not sent. Try again, or write to ${site.email}.`;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json();
+      if (response.ok && result.success) {
+        report("success", "Message sent. I will reply by email.");
+        form.reset();
+      } else {
+        report("error", fallback);
+      }
+    } catch {
+      report("error", fallback);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send message";
+    }
+  });
+</script>

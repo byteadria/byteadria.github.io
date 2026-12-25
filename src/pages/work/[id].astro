@@ -1,0 +1,124 @@
+---
+import { render } from "astro:content";
+import CaseFigure from "../../components/CaseFigure.astro";
+import { getWork } from "../../data/content";
+import { kinds } from "../../data/site";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map((item, index) => ({ params: { id: item.id }, props: { item, next: work[(index + 1) % work.length] } }));
+}
+
+const { item, next } = Astro.props;
+const { title, summary, kind, period, role, stack, links, figure } = item.data;
+const { Content } = await render(item);
+---
+
+<Layout title={`${title} | Kirill Shevchenko`} description={summary} type="article">
+  <article class="page">
+    <div class="head">
+      <p class="kind"><a href={`/work/#${kind}`}>{kinds[kind].label}</a></p>
+      <h1>{title}</h1>
+      <p class="lead text">{summary}</p>
+    </div>
+
+    <div class="body">
+      <dl class="small">
+        <div><dt>Period</dt><dd>{period}</dd></div>
+        <div><dt>My part</dt><dd>{role}</dd></div>
+        <div><dt>Built with</dt><dd>{stack.join(", ")}</dd></div>
+        {links.length > 0 && <div><dt>Links</dt>{links.map(({ label, url }) => <dd><a class="link" href={url} rel="noopener">{label}</a></dd>)}</div>}
+      </dl>
+      <div class="main">
+        {figure && <div class="figure"><CaseFigure figure={figure} /></div>}
+        <div class="prose"><Content /></div>
+      </div>
+    </div>
+
+    <aside aria-label="Next case study"><a href={`/work/${next.id}/`}><span class="small">Next</span><br />{next.data.title}</a></aside>
+  </article>
+</Layout>
+
+<style>
+  .head {
+    padding-block: clamp(2.5rem, 1.8rem + 3vw, 5rem) clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  }
+
+  .kind a {
+    text-decoration: none;
+  }
+
+  .kind a:hover {
+    text-decoration: underline;
+  }
+
+  h1 {
+    max-width: 20ch;
+    margin-top: 0.75rem;
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  }
+
+  .lead {
+    margin-top: 1.4rem;
+  }
+
+  .body {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  .figure {
+    margin-bottom: 3rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.1rem 1.5rem;
+    align-self: start;
+  }
+
+  dt {
+    color: var(--ink);
+    font-weight: 640;
+  }
+
+  aside {
+    margin-top: var(--space);
+    border-top: 1px solid var(--rule);
+    padding-block: 2rem 4rem;
+  }
+
+  aside a {
+    font-size: 1.5rem;
+    font-weight: 640;
+    letter-spacing: -0.016em;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  aside a:hover {
+    text-decoration: underline 2px var(--green);
+    text-underline-offset: 0.2em;
+  }
+
+  aside .small {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .body {
+      grid-template-columns: 13rem minmax(0, 1fr);
+    }
+
+    dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

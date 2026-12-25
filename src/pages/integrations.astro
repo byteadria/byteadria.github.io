@@ -1,0 +1,61 @@
+---
+import adapter from "../assets/figures/model-adapter.jpg";
+import Closing from "../components/Closing.astro";
+import EventLanes from "../components/EventLanes.astro";
+import Figure from "../components/Figure.astro";
+import PageHead from "../components/PageHead.astro";
+import Layout from "../layouts/Layout.astro";
+
+/** General methods. Never add a client, a system, a result or a number here. */
+const cases = [
+  { name: "It answers too late", text: "Time limits on every call, and no database transaction that stays open while we wait." },
+  { name: "It says the same thing twice", text: "The first message is recorded together with its effect. The second one is recognized and does nothing." },
+  { name: "It is down", text: "New attempts with growing pauses, then a clear stop, and a list of what is still waiting." },
+  { name: "It sends nonsense", text: "Messages are checked at the door. What does not fit is kept with a reason, not guessed at." },
+];
+---
+
+<Layout
+  title="API integrations for PHP applications | Kirill Shevchenko"
+  description="Connecting outside APIs and older services to PHP applications, with tests for timeouts, repeated messages, wrong order and services that are down."
+>
+  <PageHead title="Connect two systems that were not made for each other" picture={adapter}>
+    <p>The normal case is quickly done. Most of the work is in what happens when the other side fails, and that is what I test.</p>
+    <Fragment slot="actions"><a class="button" href="/contact/">Describe the two systems</a></Fragment>
+  </PageHead>
+
+  <section class="section page">
+    <h2>What if the other side misbehaves?</h2>
+    <dl class="rows">{cases.map(({ name, text }) => <div><dt><h3>{name}</h3></dt><dd>{text}</dd></div>)}</dl>
+  </section>
+
+  <section class="section page cols side">
+    <div class="stack">
+      <h2>Right in the end, whatever arrives</h2>
+      <p>Messages overtake each other and programs crash halfway. The order of arrival must not decide the result.</p>
+    </div>
+    <Figure>
+      <EventLanes />
+      <Fragment slot="caption">A simplified example, left to right in time.</Fragment>
+    </Figure>
+  </section>
+
+  <section class="section page cols">
+    <div class="stack">
+      <h2>What I need from you</h2>
+      <p>Test access and the documentation of the other system, one person who can answer questions, and a list of what must never happen.</p>
+    </div>
+    <div class="stack">
+      <h2>What you can read first</h2>
+      <p>Two technical assignments show how I handle an outside service that is unavailable and a request that repeats: <a class="link" href="/work/symfony-assignments/">APIs built to a specification</a>.</p>
+    </div>
+  </section>
+
+  <Closing title="Which two systems have to agree?">Tell me which one you control, and what goes wrong today.</Closing>
+</Layout>
+
+<style>
+  .rows {
+    margin-top: 2.25rem;
+  }
+</style>

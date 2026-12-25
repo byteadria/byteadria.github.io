@@ -1,0 +1,26 @@
+---
+/** Draws a real 64 × 32 framebuffer dump. Source: src/assets/figures/chip8-opcode-test.txt */
+import dump from "../assets/figures/chip8-opcode-test.txt?raw";
+
+const rows = dump.trim().split("\n");
+let path = "";
+rows.forEach((row, y) => {
+  for (const run of row.matchAll(/#+/g)) path += `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`;
+});
+interface Props {
+  decorative?: boolean;
+}
+const { decorative = false } = Astro.props;
+const label = "Emulator screen, 64 by 32 pixels: a grid of opcode numbers, each followed by OK.";
+---
+
+<svg viewBox="-2 -2 68 36" class="screen" style="background:#0d3b2c" shape-rendering="crispEdges" role={decorative ? undefined : "img"} aria-label={decorative ? undefined : label} aria-hidden={decorative ? "true" : undefined}>
+  <path d={path} fill="#cfe6da" />
+</svg>
+
+<style>
+  .screen {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import drawers from "../assets/figures/model-drawers.jpg";
+import Closing from "../components/Closing.astro";
+import Figure from "../components/Figure.astro";
+import IndexResult from "../components/IndexResult.astro";
+import PageHead from "../components/PageHead.astro";
+import Layout from "../layouts/Layout.astro";
+
+/** General methods. Never add a client, a system, a result or a number here. */
+const jobs = [
+  { name: "A page or report has become slow", text: "I read the query plan, look for wasted work, change one thing and measure again. You get the numbers from before and after, and the price of the change for writing." },
+  { name: "The tables no longer fit", text: "Dates stored as text, lists in one column, the same fact in three places. I change the structure in stages while the application stays in use." },
+  { name: "The server needs a newer version", text: "Releases differ in defaults, sorting and strictness. I test the queries on the version you will use and compare the results. A query that still runs can return different rows." },
+];
+---
+
+<Layout
+  title="MySQL and MariaDB: slow queries, schema changes | Kirill Shevchenko"
+  description="Slow queries, schema changes and version upgrades for MySQL and MariaDB behind PHP applications, measured before and after, with public experiments."
+>
+  <PageHead title="Slow queries and tables that no longer fit" picture={drawers}>
+    <p>For MySQL and MariaDB behind a PHP application. A slow query usually opens every drawer. The fix is to know which one to open.</p>
+    <Fragment slot="actions"><a class="button" href="/contact/">Describe the slow part</a></Fragment>
+  </PageHead>
+
+  <section class="section page">
+    <h2>What I can do</h2>
+    <dl class="rows">{jobs.map(({ name, text }) => <div><dt><h3>{name}</h3></dt><dd>{text}</dd></div>)}</dl>
+  </section>
+
+  <section class="section page cols side">
+    <div class="stack">
+      <h2>Measured, including the failures</h2>
+      <p>My public lab tests common SQL advice on 2 million invented orders. An index made one query fast. A temporary table and a forced index made others slower.</p>
+      <p><a class="link" href="/work/mariadb-query-lab/">The lab and all results</a></p>
+      <p><a class="link" href="/writing/read-the-plan/">Read the plan before you rewrite the query</a></p>
+    </div>
+    <Figure>
+      <IndexResult />
+      <Fragment slot="caption">Synthetic data on one virtual machine. It shows the mechanism, not what your system will gain.</Fragment>
+    </Figure>
+  </section>
+
+  <section class="section page cols">
+    <div class="stack">
+      <h2>What I need from you</h2>
+      <p>The table structure, the queries that hurt, and a realistic copy of the data without personal information.</p>
+    </div>
+    <div class="stack">
+      <h2>When to look elsewhere</h2>
+      <p>You need someone on call for database servers, or a cluster designed for very high load. That is the work of a database administrator.</p>
+    </div>
+  </section>
+
+  <Closing title="Which query hurts?">Send me the query, the size of the tables and what you have tried.</Closing>
+</Layout>
+
+<style>
+  .rows {
+    margin-top: 2.25rem;
+  }
+</style>

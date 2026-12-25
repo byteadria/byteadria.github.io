@@ -1,0 +1,60 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+import PageHead from "../components/PageHead.astro";
+import { site } from "../data/site";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Contact Kirill Shevchenko | GitByte"
+  description="Write to Kirill Shevchenko about an existing PHP application, an integration or a database, or about a role in your team."
+>
+  <PageHead title="Contact">
+    <p>Tell me what the system does, what is going wrong or missing, and what it is built with. A few sentences are enough.</p>
+  </PageHead>
+  <section id="contact" class="section page cols split">
+    <ContactForm />
+    <div class="aside">
+      <div><h2>By email</h2><p><a class="link mail" href={`mailto:${site.email}`}>{site.email}</a></p></div>
+      <div><h2>Before you send</h2><p>Please leave out passwords, keys and customer data. If you need a confidentiality agreement first, just say so.</p></div>
+      <div><h2>Profiles</h2><p class="profiles"><a class="link" href={site.linkedin} rel="me noopener">LinkedIn</a><a class="link" href={site.github} rel="me noopener">GitHub</a><a class="link" href={site.upwork} rel="noopener">Upwork</a></p></div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+
+  .aside > div + div {
+    margin-top: 1.9rem;
+  }
+
+  h2 {
+    font-size: 1.3125rem;
+    letter-spacing: -0.012em;
+  }
+
+  .aside p {
+    max-width: 26rem;
+    margin-top: 0.35rem;
+  }
+
+  .mail {
+    overflow-wrap: anywhere;
+  }
+
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  @media (min-width: 54rem) {
+    .split {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      column-gap: clamp(3rem, 8vw, 8rem);
+    }
+  }
+</style>

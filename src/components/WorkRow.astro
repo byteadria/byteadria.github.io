@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { kinds } from "../data/site";
+
+interface Props {
+  item: CollectionEntry<"work">;
+  /** Hide the label where a heading above already says it. */
+  showKind?: boolean;
+}
+const { item, showKind = true } = Astro.props;
+const { title, summary, kind, period, stack } = item.data;
+---
+
+<li>
+  <a href={`/work/${item.id}/`}>
+    <h3>{title}</h3>
+    <div>
+      <p>{summary}</p>
+      <p class="small facts">
+        {showKind && <span class="kind">{kinds[kind].label}</span>}
+        <span>{period}</span>
+        <span>{stack.join(", ")}</span>
+      </p>
+    </div>
+  </a>
+</li>
+
+<style>
+  li {
+    border-top: 1px solid var(--rule);
+  }
+
+  a {
+    display: grid;
+    gap: 0.5rem var(--gap);
+    padding-block: 1.5rem;
+    text-decoration: none;
+  }
+
+  h3 {
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover h3 {
+    text-decoration-color: var(--green);
+  }
+
+  p {
+    max-width: var(--text);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+    margin-top: 0.6rem;
+  }
+
+  @media (min-width: 48rem) {
+    a {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+</style>

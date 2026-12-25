@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import resort from "../assets/figures/resort-model.jpg";
+import Figure from "./Figure.astro";
+import Framebuffer from "./Framebuffer.astro";
+import IndexResult from "./IndexResult.astro";
+
+interface Props {
+  figure: "framebuffer" | "index-result" | "resort-map";
+}
+const { figure } = Astro.props;
+---
+
+<Figure>
+  {figure === "framebuffer" && <Framebuffer />}
+  {figure === "index-result" && <IndexResult />}
+  {figure === "resort-map" && <Image src={resort} alt="Three-dimensional model of a resort: two multi-storey buildings around a garden, with parking on one side and dense trees behind." widths={[480, 800, 1200, 1800, 2400]} sizes="(min-width: 64rem) 60rem, 100vw" loading="eager" />}
+  <Fragment slot="caption">
+    {figure === "framebuffer" && <>Output of the emulator core running the open-source <i>test_opcode</i> program by corax89 (MIT). Drawn from the emulator's own framebuffer.</>}
+    {figure === "index-result" && <>Synthetic data on one virtual machine. Other experiments in the same lab made queries slower, and those are listed too.</>}
+    {figure === "resort-map" && <>A new render of the project's original 3D files, made in December 2026. The light is new and the sign on the building was left out.</>}
+  </Fragment>
+</Figure>

@@ -1,0 +1,61 @@
+---
+/** One measured result from the public MariaDB lab. The bars are to scale. */
+interface Props {
+  /** The compact form has no explanation of its own, so the text around it must give one. */
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<div class:list={["plate result", { compact }]}>
+  <p class="small">{compact ? "Same query, before and after one index" : "Same query, 4.6 million order lines, median of 15 runs"}</p>
+  <div class="bar before"><b>4,147.6 ms</b><i></i></div>
+  <div class="bar after"><b>72.6 ms</b><i></i></div>
+  {!compact && <p>The query text did not change. The join column got a covering index.</p>}
+</div>
+
+<style>
+  .result {
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+  }
+
+  .bar {
+    margin-top: 1.1rem;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.375rem);
+    font-weight: 640;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  i {
+    display: block;
+    height: 1.35rem;
+    margin-top: 0.4rem;
+    background: #c9ad86;
+  }
+
+  .after b {
+    color: var(--green);
+  }
+
+  .after i {
+    width: 1.75%;
+    min-width: 5px;
+    background: var(--green);
+  }
+
+  .bar + p {
+    margin-top: 1.4rem;
+  }
+
+  .compact {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: center;
+  }
+</style>

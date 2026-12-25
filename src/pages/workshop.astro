@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import resort from "../assets/figures/resort-model.jpg";
+import ring from "../assets/figures/wax-ring.jpg";
+import Closing from "../components/Closing.astro";
+import Figure from "../components/Figure.astro";
+import Framebuffer from "../components/Framebuffer.astro";
+import PageHead from "../components/PageHead.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Workshop: emulator, 3D and CNC | Kirill Shevchenko"
+  description="Things I made outside backend work: a CHIP-8 emulator in Rust, a 3D map for the browser, milled wax models and Unity scenes, 2012 to 2026."
+>
+  <PageHead title="Workshop">
+    <p>Things I made outside backend work, on my own time or in earlier jobs. This is background. The services are on the other pages.</p>
+  </PageHead>
+
+  <section class="section page cols side">
+    <div class="stack">
+      <h2>A small computer in Rust</h2>
+      <p>CHIP-8 is a virtual machine from the 1970s. Mine has a decoder, processor, timers, display and keypad, and 160 tests. It is my best public example of low-level code.</p>
+      <p><a class="link" href="/work/chip8-emulator/">How it works</a></p>
+    </div>
+    <Figure>
+      <Framebuffer />
+      <Fragment slot="caption">The emulator's own screen after a test program: OK beside every instruction it checked. 2026.</Fragment>
+    </Figure>
+  </section>
+
+  <section class="section page">
+    <Figure>
+      <Image src={resort} alt="Three-dimensional model of a resort: two multi-storey buildings around a garden, with parking and dense trees." widths={[480, 800, 1200, 1800, 2400]} sizes="(min-width: 82rem) 76rem, 100vw" class="wide" />
+      <Fragment slot="caption">New render of the original project files, December 2026. The sign on the building was left out.</Fragment>
+    </Figure>
+    <div class="cols side below">
+      <h2>A resort you can turn around in the browser</h2>
+      <div class="stack text">
+        <p>The architectural model was made for drawings. I cleaned it in Blender and built an interactive map with Three.js. Commercial work, 2021 to 2022.</p>
+        <p><a class="link" href="/work/resort-map/">Read the case study</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page cols side flip">
+    <div class="stack">
+      <h2>Rings cut in wax</h2>
+      <p>From 2012 to 2016 I worked in a jewelry design studio. I modeled pieces in CAD, repaired them for 3D printing, and learned to write toolpaths so that a mill could cut my own models in wax.</p>
+    </div>
+    <Figure>
+      <Image src={ring} alt="Green wax ring with a braided pattern and small posts around both edges, on a scratched wooden bench." widths={[480, 800, 1200, 1920]} sizes="(min-width: 54rem) 44rem, 100vw" class="wide" />
+      <Fragment slot="caption">Ring in carving wax. The tool marks are real. Old photo: AI removed the noise and enlarged it, then I corrected color and crop.</Fragment>
+    </Figure>
+  </section>
+
+  <section class="section page cols">
+    <div class="stack">
+      <h2>Scenes in Unity</h2>
+      <p>In the same years I took an existing 3ds Max city scene into Unity, reduced its models and textures until it ran properly, and added animation and sound. I was also the modeler in a small team game that was never finished.</p>
+    </div>
+    <div class="stack">
+      <h2>What this does not make me</h2>
+      <p>I have not shipped a commercial game, and I do not sell C++, Lua, Unity or Unreal work. It does mean that I can talk to 3D artists and understand their files.</p>
+    </div>
+  </section>
+
+  <Closing title="Need the backend instead?">That is my actual job. Old PHP applications, integrations and databases.</Closing>
+</Layout>
+
+<style>
+  .wide {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  .below {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 54rem) {
+    .cols.side.flip {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+
+    .flip > div {
+      order: 2;
+    }
+  }
+</style>

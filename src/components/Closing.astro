@@ -1,0 +1,68 @@
+---
+import { site } from "../data/site";
+
+/** The band that ends a page with one invitation. */
+interface Props {
+  title: string;
+  id?: string;
+}
+const { title, id } = Astro.props;
+---
+
+<section id={id} class="band">
+  <div class="page cols side">
+    <h2>{title}</h2>
+    <div class="foot">
+      <p class="lead"><slot /></p>
+      <p class="actions"><a class="light" href="/contact/">Write a message</a><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+    background: var(--deep);
+    color: #fff;
+  }
+
+  .band :focus-visible {
+    outline-color: #fff;
+  }
+
+  h2 {
+    max-width: 20ch;
+  }
+
+  .foot {
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+  }
+
+  .lead {
+    max-width: 34rem;
+    color: #d5e6dd;
+  }
+
+  .light {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    border-radius: var(--radius);
+    padding: 0.4rem 1.35rem;
+    background: #fff;
+    color: var(--deep);
+    font-weight: 640;
+    text-decoration: none;
+  }
+
+  .light:hover {
+    background: var(--wax);
+  }
+
+  .mail {
+    overflow-wrap: anywhere;
+    text-underline-offset: 0.25em;
+  }
+</style>

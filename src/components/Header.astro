@@ -1,0 +1,147 @@
+---
+import { nav, site } from "../data/site";
+
+const path = Astro.url.pathname;
+const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
+---
+
+<header>
+  <div class="page bar">
+    <a href="/" class="brand" aria-label={`${site.name}, ${site.practice}. Home`}>
+      <svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true"><path fill="var(--timber)" d="M0 0h13v11H0zM0 13h28v11H0z" /><path fill="var(--green)" d="M15 0h13v11H15z" /></svg>
+      <span><b>{site.name}</b> <span class="practice">{site.practice}</span></span>
+    </a>
+
+    <nav class="wide" aria-label="Main navigation">
+      <ul>{nav.map(({ href, label }) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}</ul>
+    </nav>
+
+    <details class="narrow" id="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main navigation, small screens">
+        <ul class="page">{nav.map(({ href, label }) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}</ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  header {
+    position: relative;
+    z-index: 10;
+    font-size: 1.0313rem;
+  }
+
+  .bar {
+    display: flex;
+    min-height: 4.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .brand svg {
+    flex: none;
+  }
+
+  b {
+    font-weight: 660;
+  }
+
+  .practice {
+    margin-left: 0.3rem;
+    color: var(--muted);
+  }
+
+  .wide ul {
+    display: flex;
+    gap: clamp(1rem, 2.1vw, 1.9rem);
+  }
+
+  .wide a {
+    display: block;
+    padding-block: 0.65rem;
+    font-weight: 540;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  .wide a:hover,
+  .wide a[aria-current] {
+    text-decoration-color: var(--green);
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  summary {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: var(--radius);
+    padding-inline: 0.9rem;
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 620;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .narrow nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding-bottom: 1rem;
+    background: var(--ground);
+    box-shadow: 0 24px 32px -16px rgb(22 33 28 / 0.28);
+  }
+
+  .narrow li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .narrow li a {
+    display: block;
+    padding-block: 0.9rem;
+    font-size: 1.25rem;
+    font-weight: 620;
+    text-decoration: none;
+  }
+
+  .narrow a[aria-current] {
+    color: var(--green);
+  }
+
+  @media (max-width: 63.99rem) {
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: block;
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .practice {
+      display: block;
+      margin-left: 0;
+      font-size: 0.875rem;
+    }
+  }
+</style>

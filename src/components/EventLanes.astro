@@ -1,0 +1,80 @@
+---
+/** Order of arrival against order of processing. The same example runs through all three lanes. */
+type Cell = { n?: number; kind?: "repeat" | "crash" | "wait" };
+const lanes: { name: string; note: string; cells: Cell[] }[] = [
+  { name: "Arrives", note: "Out of order, and event 3 twice", cells: [{ n: 1 }, { n: 3 }, { n: 3 }, { n: 2 }, { n: 4 }, {}, {}] },
+  { name: "Stored", note: "The repeat has the same number and changes nothing", cells: [{ n: 1 }, { n: 3 }, { n: 3, kind: "repeat" }, { n: 2 }, { n: 4 }, {}, {}] },
+  { name: "Applied", note: "Event 3 waits for 2. The first attempt at 2 crashes, leaves nothing behind, and is made again", cells: [{ n: 1 }, { kind: "wait" }, { kind: "wait" }, { n: 2, kind: "crash" }, { n: 2 }, { n: 3 }, { n: 4 }] },
+];
+---
+
+<div class="lanes plate" role="img" aria-label="Events 1, 3, 3, 2 and 4 arrive. The second event 3 is recognized as a repeat. Event 3 waits until event 2 is there. One attempt at event 2 crashes and is repeated. In the end 1, 2, 3 and 4 are each applied once, in order.">
+  {lanes.map(({ name, note, cells }) => (
+    <div class:list={["lane", name.toLowerCase()]}>
+      <p class="name"><b>{name}</b> <span class="small">{note}</span></p>
+      <div class="track">
+        {cells.map(({ n, kind }) => <span class:list={["cell", n && "event", kind]}>{kind === "wait" ? "waits" : n}</span>)}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .lanes {
+    display: grid;
+    gap: 1.6rem;
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+  }
+
+  .name {
+    line-height: 1.4;
+  }
+
+  b {
+    margin-right: 0.4rem;
+    font-weight: 660;
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(0.25rem, 1.2vw, 0.75rem);
+    margin-top: 0.6rem;
+  }
+
+  .cell {
+    display: grid;
+    height: clamp(2.6rem, 7vw, 3.75rem);
+    place-items: center;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: clamp(0.75rem, 2.4vw, 0.9688rem);
+  }
+
+  .event {
+    border: 0;
+    border-radius: var(--radius);
+    background: #d9c4a5;
+    color: var(--ink);
+    font-size: clamp(1.125rem, 3.4vw, 1.5rem);
+    font-weight: 660;
+  }
+
+  .applied .event {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .repeat,
+  .applied .crash {
+    border: 1.5px dashed var(--muted);
+    background: transparent;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .applied .crash {
+    border-color: var(--error);
+    color: var(--error);
+  }
+</style>

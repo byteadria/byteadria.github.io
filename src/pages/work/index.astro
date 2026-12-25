@@ -1,0 +1,56 @@
+---
+import PageHead from "../../components/PageHead.astro";
+import WorkRow from "../../components/WorkRow.astro";
+import { getWork } from "../../data/content";
+import { kinds, type Kind } from "../../data/site";
+import Layout from "../../layouts/Layout.astro";
+
+const work = await getWork();
+const groups = (Object.keys(kinds) as Kind[]).map((kind) => ({ kind, items: work.filter((item) => item.data.kind === kind) })).filter(({ items }) => items.length);
+
+const others = [
+  { name: "privacy-ai-gateway", url: "https://github.com/Vimpil/privacy-ai-gateway", note: "A gateway to a local language model. The browser encrypts messages, but the server receives the key and can read them. An experiment, not protection." },
+  { name: "ai-agent-orchestration-showcase", url: "https://github.com/Vimpil/ai-agent-orchestration-showcase", note: "My setup for running local coding agents. The orchestrator and most agent prompts come from two open-source projects by other people." },
+  { name: "eth-wallet-dashboard", url: "https://github.com/Vimpil/eth-wallet-dashboard", note: "A React page that shows an Ethereum wallet's balance and recent transactions." },
+  { name: "whatsapp-media-crypto", url: "https://github.com/Vimpil/whatsapp-media-crypto", note: "Encryption streams in PHP, with known defects listed in its README. Do not use it for real data." },
+];
+---
+
+<Layout
+  title="Work and case studies | Kirill Shevchenko"
+  description="Case studies and public code: SQL experiments, a Rust emulator, Symfony and Laravel APIs and a browser 3D map. Sorted by kind of work."
+>
+  <PageHead title="Work, labeled for what it is">
+    <p>Paid work, personal projects and assignments show different things, so I keep them apart.</p>
+  </PageHead>
+
+  {groups.map(({ kind, items }) => (
+    <section class="section page" id={kind}>
+      <h2>{kinds[kind].heading}</h2>
+      <p class="text note">{kinds[kind].note}</p>
+      <ul>{items.map((item) => <WorkRow item={item} showKind={false} />)}</ul>
+    </section>
+  ))}
+
+  <section class="section page">
+    <h2>Other repositories</h2>
+    <p class="text note">Smaller or unfinished. Listed so you know what they are before you open them.</p>
+    <ul class="rows">
+      {others.map(({ name, url, note }) => <li><h3><a class="link" href={url} rel="noopener">{name}</a></h3><p>{note}</p></li>)}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .section:first-of-type {
+    padding-top: 0;
+  }
+
+  .note {
+    margin-block: 0.75rem 1.75rem;
+  }
+
+  h3 {
+    overflow-wrap: anywhere;
+  }
+</style>

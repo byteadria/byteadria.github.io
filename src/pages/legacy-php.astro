@@ -1,0 +1,68 @@
+---
+import wall from "../assets/figures/model-wall.jpg";
+import Closing from "../components/Closing.astro";
+import Figure from "../components/Figure.astro";
+import MigrationStages from "../components/MigrationStages.astro";
+import PageHead from "../components/PageHead.astro";
+import Layout from "../layouts/Layout.astro";
+
+/** General methods. Never add a client, a system, a result or a number here. */
+const steps = [
+  { name: "Read", text: "I follow the requests through the code, look at the data, and ask the people who use the application. You get a written summary: how it works, where the risks are, and what I would change first." },
+  { name: "Record", text: "Old code contains rules that nobody wrote down. I write tests for what it does today, mistakes included, before I touch it." },
+  { name: "Replace", text: "One part at a time, in pieces you can review. I compare the old and the new answers. Every difference is either wanted and written down, or a mistake." },
+  { name: "Hand over", text: "The code, the decisions and their reasons are written down, so you do not depend on me." },
+];
+---
+
+<Layout
+  title="Take over an existing PHP application | Kirill Shevchenko"
+  description="For PHP and MySQL applications whose authors have left: a written review, tests around today's behavior, and replacement in small steps with a way back."
+>
+  <PageHead title="Take over an old PHP application" picture={wall}>
+    <p>The people who wrote it have left. It still earns money, and nobody wants to touch it. With or without a framework, I can take it from there.</p>
+    <Fragment slot="actions"><a class="button" href="/contact/">Describe your application</a></Fragment>
+  </PageHead>
+
+  <section class="section page">
+    <h2>How it goes</h2>
+    <ol class="rows">{steps.map(({ name, text }) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+    <p class="text after">You can stop after the first step. The written review is useful without me, and it is a small job of its own.</p>
+  </section>
+
+  <section class="section page cols side">
+    <div class="stack">
+      <h2>The database can change too</h2>
+      <p>A table usually has more readers than you expect. So I add first and remove last. The new columns appear beside the old ones, triggers keep both in step, and the old ones go only when nothing uses them.</p>
+    </div>
+    <Figure>
+      <MigrationStages />
+      <Fragment slot="caption">The general method. Not every change needs all five stages.</Fragment>
+    </Figure>
+  </section>
+
+  <section class="section page cols">
+    <div class="stack">
+      <h2>Sign-in and access rights</h2>
+      <p>Every request raises two questions: who is this, and what may they do? Older code often answers them in many places. I bring the answers together and test the requests that must be refused.</p>
+      <p class="small">I have no public example of this part.</p>
+    </div>
+    <div class="stack">
+      <h2>When to look elsewhere</h2>
+      <p>You need designers, testers and a project manager from one company. Or the main job is a new front end or a mobile app.</p>
+      <p>Or everything has to be new on one day. I would advise you against that.</p>
+    </div>
+  </section>
+
+  <Closing title="Start with a review">Write what the application does, how old it is and what worries you. If you need a confidentiality agreement, we sign it before you share anything sensitive.</Closing>
+</Layout>
+
+<style>
+  .rows {
+    margin-top: 2.25rem;
+  }
+
+  .after {
+    margin-top: 1.5rem;
+  }
+</style>
