@@ -32,4 +32,4 @@ Order statistics grouped by day, month or year, order import from XML, full-text
 
 Placing a bet changes a balance, so the interesting part is money under concurrency. The code uses a request key to recognize a repeated bet, and a row lock so that two simultaneous bets do not spend the same balance.
 
-The first version, from October 2025, had a serious mistake: it took the money twice for each bet. The test that should have caught it stopped with a setup error. Both are repaired now. 24 tests cover the rules, and a script sends parallel requests to a running copy.
+The public code is the first version, from October 2025, and the repository is archived. It has a serious mistake: it takes the money twice for each bet. The test that should catch it stops with a setup error. I have repaired both since then, but the repaired version is not published.
