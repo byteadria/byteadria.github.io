@@ -4,12 +4,13 @@ import resort from "../assets/figures/resort-model.jpg";
 import Figure from "./Figure.astro";
 import Framebuffer from "./Framebuffer.astro";
 import IndexResult from "./IndexResult.astro";
+import EventLanes from "./EventLanes.astro";
 import OutageResult from "./OutageResult.astro";
 import MigrationStages from "./MigrationStages.astro";
 import LengthResult from "./LengthResult.astro";
 
 interface Props {
-  figure: "framebuffer" | "index-result" | "resort-map" | "length-result" | "migration-stages" | "outage-result";
+  figure: "framebuffer" | "index-result" | "resort-map" | "length-result" | "migration-stages" | "outage-result" | "event-lanes";
 }
 const { figure } = Astro.props;
 ---
@@ -20,8 +21,10 @@ const { figure } = Astro.props;
   {figure === "length-result" && <LengthResult />}
   {figure === "migration-stages" && <MigrationStages />}
   {figure === "outage-result" && <OutageResult />}
+  {figure === "event-lanes" && <EventLanes />}
   {figure === "resort-map" && <Image src={resort} alt="Three-dimensional model of a resort: two multi-storey buildings around a garden, with parking on one side and dense trees behind." widths={[480, 800, 1200, 1800, 2400]} sizes="(min-width: 64rem) 60rem, 100vw" loading="eager" />}
   <Fragment slot="caption">
+    {figure === "event-lanes" && <>One locker's events, left to right in time. A simplified example of what the tests do at random.</>}
     {figure === "framebuffer" && <>Output of the emulator core running the open-source <i>test_opcode</i> program by corax89 (MIT). Drawn from the emulator's own framebuffer.</>}
     {figure === "index-result" && <>Synthetic data on one virtual machine. Other experiments in the same lab made queries slower, and those are listed too.</>}
     {figure === "length-result" && <>Invented data on one virtual machine. A larger table makes the second bar longer, not the first.</>}
