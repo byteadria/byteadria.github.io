@@ -9,7 +9,7 @@ links:
   - { label: Library API, url: "https://github.com/Vimpil/library-api" }
   - { label: Order management API, url: "https://github.com/Vimpil/order-management-api-symfony" }
   - { label: Betting mini-service, url: "https://github.com/Vimpil/laravel-vue-dashboard" }
-order: 5
+order: 7
 ---
 
 ## Context

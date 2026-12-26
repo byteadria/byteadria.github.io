@@ -315,6 +315,14 @@ figcaption {
   text-underline-offset: 0.2em;
 }
 
+.prose pre {
+  border-left: 3px solid var(--green);
+  padding: 0.35rem 0 0.35rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
 .prose table {
   display: block;
   border-collapse: collapse;

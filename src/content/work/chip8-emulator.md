@@ -8,7 +8,7 @@ stack: [Rust]
 links:
   - { label: Source code, url: "https://github.com/Vimpil/chip8-emulator-rs" }
 figure: framebuffer
-order: 4
+order: 6
 ---
 
 ## Context

@@ -8,7 +8,7 @@ stack: [Three.js, WebGL, glTF, Blender]
 links:
   - { label: Source code and models, url: "https://github.com/youtubeshot/youtubeshot.github.io" }
 figure: resort-map
-order: 6
+order: 8
 ---
 
 ## Context

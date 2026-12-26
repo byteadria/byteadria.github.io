@@ -8,7 +8,7 @@ stack: [MariaDB, SQL, Python, Docker]
 links:
   - { label: Source code and results, url: "https://github.com/Vimpil/mariadb-query-optimization-lab" }
 figure: index-result
-order: 3
+order: 4
 ---
 
 ## Context

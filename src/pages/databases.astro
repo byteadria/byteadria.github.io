@@ -3,6 +3,7 @@ import drawers from "../assets/figures/model-drawers.jpg";
 import Closing from "../components/Closing.astro";
 import Figure from "../components/Figure.astro";
 import IndexResult from "../components/IndexResult.astro";
+import LengthResult from "../components/LengthResult.astro";
 import PageHead from "../components/PageHead.astro";
 import Layout from "../layouts/Layout.astro";
 
@@ -38,6 +39,19 @@ const jobs = [
     <Figure>
       <IndexResult />
       <Fragment slot="caption">Synthetic data on one virtual machine. It shows the mechanism, not what your system will gain.</Fragment>
+    </Figure>
+  </section>
+
+  <section class="section page cols side">
+    <div class="stack">
+      <h2>Tried before it reaches you</h2>
+      <p>Two changes can look the same and behave differently. One is done at once, the other stops every write until the whole table is copied. A change should be tried on the version you use before it reaches you.</p>
+      <p><a class="link" href="/work/migration-rehearsal/">The tool that tries it</a></p>
+      <p><a class="link" href="/writing/rehearse-the-migration/">Your migration passed on an empty database</a></p>
+    </div>
+    <Figure>
+      <LengthResult />
+      <Fragment slot="caption">Invented data on one virtual machine. How long your table would take has to be measured on your data.</Fragment>
     </Figure>
   </section>
 

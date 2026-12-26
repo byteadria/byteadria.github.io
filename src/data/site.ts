@@ -40,7 +40,7 @@ export const kinds = {
   demo: {
     label: "Demonstration",
     heading: "Demonstrations",
-    note: "Invented problems, built to show a method. An AI tool wrote most of the code under my direction.",
+    note: "Invented problems, built to show a method.",
   },
   "open-source": {
     label: "Personal, open source",

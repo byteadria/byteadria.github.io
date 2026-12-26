@@ -1,0 +1,54 @@
+---
+/** Two measured results from the public project migration-rehearsal, MySQL 8.4. The bars are to scale. */
+---
+
+<div class="plate result">
+  <p class="small">Longest wait of another program that keeps writing. MySQL 8.4, 100,000 rows, middle of three runs</p>
+  <div class="bar short"><p>VARCHAR(50) to 60</p><b>3.5 ms</b><i></i></div>
+  <div class="bar long"><p>VARCHAR(50) to 100</p><b>636.9 ms</b><i></i></div>
+  <p>The second change copies the whole table, because the stored length then needs one more byte. The SQL does not tell you.</p>
+</div>
+
+<style>
+  .result {
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+  }
+
+  .bar {
+    margin-top: 1.1rem;
+  }
+
+  .bar p {
+    color: var(--muted);
+    font-size: 0.9688rem;
+  }
+
+  b {
+    display: block;
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.375rem);
+    font-weight: 640;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  i {
+    display: block;
+    height: 1.35rem;
+    margin-top: 0.4rem;
+    background: #c9ad86;
+  }
+
+  .short b {
+    color: var(--green);
+  }
+
+  .short i {
+    width: 1%;
+    min-width: 5px;
+    background: var(--green);
+  }
+
+  .bar + p {
+    margin-top: 1.4rem;
+  }
+</style>
