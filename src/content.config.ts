@@ -14,7 +14,7 @@ const work = defineCollection({
     stack: z.array(z.string()),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     /** Key of a figure in src/components/CaseFigure.astro */
-    figure: z.enum(["framebuffer", "index-result", "resort-map", "length-result"]).optional(),
+    figure: z.enum(["framebuffer", "index-result", "resort-map", "length-result", "migration-stages"]).optional(),
     order: z.number(),
   }),
 });
