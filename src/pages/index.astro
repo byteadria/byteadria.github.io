@@ -5,8 +5,8 @@ import drawers from "../assets/figures/model-drawers.jpg";
 import wall from "../assets/figures/model-wall.jpg";
 import ring from "../assets/figures/wax-ring.jpg";
 import Closing from "../components/Closing.astro";
-import Framebuffer from "../components/Framebuffer.astro";
 import IndexResult from "../components/IndexResult.astro";
+import MigrationStages from "../components/MigrationStages.astro";
 import PageHead from "../components/PageHead.astro";
 import WorkRow from "../components/WorkRow.astro";
 import { getWork } from "../data/content";
@@ -14,9 +14,9 @@ import { site, skills } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 
 const work = await getWork();
-const shown = ["mariadb-query-lab", "chip8-emulator"];
+const shown = ["garden-office-migration", "mariadb-query-lab"];
 const rest = work.filter(({ id }) => !shown.includes(id));
-const [lab, chip8] = shown.map((id) => work.find((item) => item.id === id)!);
+const [garden, lab] = shown.map((id) => work.find((item) => item.id === id)!);
 
 const jobs = [
   { href: "/integrations/", picture: adapter, title: "Connect two systems", text: "Outside APIs and older services, including what happens when one of them repeats itself or stops answering." },
@@ -56,15 +56,15 @@ const jobs = [
     <h2 id="why-us">Work you can check yourself</h2>
     <p class="text intro">Public code, with its tests and its limits. Every project says whether it was paid, personal, a demonstration or an assignment.</p>
     <div class="cols proof">
+      <a href="/work/garden-office-migration/">
+        <div class="shot"><MigrationStages compact /></div>
+        <h3>{garden.data.title}</h3>
+        <p>{garden.data.summary}</p>
+      </a>
       <a href="/work/mariadb-query-lab/">
         <div class="shot"><IndexResult compact /></div>
         <h3>{lab.data.title}</h3>
         <p>{lab.data.summary}</p>
-      </a>
-      <a href="/work/chip8-emulator/">
-        <div class="shot"><Framebuffer decorative /></div>
-        <h3>{chip8.data.title}</h3>
-        <p>{chip8.data.summary}</p>
       </a>
     </div>
     <ul class="list">{rest.map((item) => <WorkRow item={item} />)}</ul>

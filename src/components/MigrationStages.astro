@@ -5,9 +5,11 @@ const rows: { name: string; cells: ("writes" | "follows" | "")[] }[] = [
   { name: "Old columns", cells: ["writes", "writes", "writes", "follows", ""] },
   { name: "New columns", cells: ["follows", "follows", "follows", "writes", "writes"] },
 ];
+/** Compact leaves out the key, for a small card. */
+const { compact = false } = Astro.props;
 ---
 
-<div class="chart plate" role="img" aria-label="Five stages: add, copy, compare, switch, remove. The application writes the old columns until the switch and the new columns after it. Triggers keep the other side in step. Until the last stage there is a way back.">
+<div class:list={["chart", "plate", { compact }]} role="img" aria-label="Five stages: add, copy, compare, switch, remove. The application writes the old columns until the switch and the new columns after it. Triggers keep the other side in step. Until the last stage there is a way back.">
   <div class="grid">
     {stages.map((stage) => <p class="stage">{stage}</p>)}
     {rows.map(({ name, cells }) => (
@@ -19,12 +21,33 @@ const rows: { name: string; cells: ("writes" | "follows" | "")[] }[] = [
     <p class="back">There is a way back</p>
     <p class="none">No way back</p>
   </div>
-  <p class="small key"><span><i class="bar writes" /> The application writes here</span><span><i class="bar follows" /> Triggers keep it in step</span></p>
+  {!compact && <p class="small key"><span><i class="bar writes" /> The application writes here</span><span><i class="bar follows" /> Triggers keep it in step</span></p>}
 </div>
 
 <style>
   .chart {
     padding: clamp(1.1rem, 3vw, 2.25rem);
+  }
+
+  .compact {
+    padding: clamp(0.9rem, 2vw, 1.5rem);
+  }
+
+  .compact .stage {
+    font-size: clamp(0.75rem, 1.4vw, 1.0625rem);
+  }
+
+  .compact .name {
+    margin-top: 0.6rem;
+  }
+
+  .compact .bar {
+    height: 1.75rem;
+  }
+
+  .compact .back,
+  .compact .none {
+    margin-top: 0.9rem;
   }
 
   .grid {

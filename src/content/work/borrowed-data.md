@@ -9,7 +9,7 @@ links:
   - { label: Source code and tests, url: "https://github.com/Vimpil/borrowed-data" }
   - { label: All measurements, url: "https://github.com/Vimpil/borrowed-data/blob/main/docs/RESULTS.md" }
 figure: outage-result
-order: 2
+order: 1
 ---
 
 ## Context

@@ -9,7 +9,7 @@ links:
   - { label: Source code and tests, url: "https://github.com/Vimpil/garden-office-migration" }
   - { label: The list of deliberate differences, url: "https://github.com/Vimpil/garden-office-migration/blob/main/DECISIONS.md" }
 figure: migration-stages
-order: 1
+order: 0
 ---
 
 ## Context

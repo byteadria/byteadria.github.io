@@ -8,7 +8,7 @@ stack: [PHP, MariaDB, MySQL, PHPUnit]
 links:
   - { label: Source code and tests, url: "https://github.com/Vimpil/parcel-locker-events" }
 figure: event-lanes
-order: 9
+order: 3
 ---
 
 ## Context

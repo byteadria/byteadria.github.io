@@ -9,7 +9,7 @@ links:
   - { label: Source code and tests, url: "https://github.com/Vimpil/migration-rehearsal" }
   - { label: All measurements, url: "https://github.com/Vimpil/migration-rehearsal/blob/main/docs/RESULTS.md" }
 figure: length-result
-order: 5
+order: 2
 ---
 
 ## Context
